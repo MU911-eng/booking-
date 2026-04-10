@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Easifix Fitment Centre – Professional Auto Repairs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --yellow:#F5C400;
+  --yellow-dim:#c49a00;
+  --black:#0A0A0A;
+  --surface:#111111;
+  --surface2:#181818;
+  --surface3:#222222;
+  --border:#2a2a2a;
+  --border-bright:#3a3a3a;
+  --text:#F0F0F0;
+  --text-dim:#888;
+  --text-muted:#555;
+  --radius:6px;
+  --radius-lg:12px;
+  --transition:0.22s cubic-bezier(0.4,0,0.2,1);
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--black);color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+input,textarea,select{font-family:inherit}
+.display{font-family:'Barlow Condensed',sans-serif;font-weight:900;line-height:0.95;letter-spacing:-0.01em;text-transform:uppercase}
+.heading{font-family:'Barlow Condensed',sans-serif;font-weight:800;line-height:1.05;text-transform:uppercase}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:1000;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity:0.025;background-size:180px 180px;
+}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--surface)}
+::-webkit-scrollbar-thumb{background:var(--yellow);border-radius:3px}
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  background:rgba(10,10,10,0.95);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.nav-inner{
+  max-width:1200px;margin:0 auto;padding:0 24px;
+  display:flex;align-items:center;justify-content:space-between;height:64px;
+}
+.nav-logo{display:flex;align-items:center;gap:10px}
+.logo-mark{
+  width:38px;height:38px;background:var(--yellow);border-radius:4px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:20px;color:var(--black);
+  flex-shrink:0;
+}
+.logo-text{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:18px;letter-spacing:0.04em;text-transform:uppercase}
+.logo-text span{color:var(--yellow)}
+.nav-links{display:flex;gap:4px;align-items:center}
+.nav-link{
+  padding:8px 14px;border-radius:var(--radius);font-size:14px;font-weight:500;
+  color:var(--text-dim);transition:color var(--transition),background var(--transition);
+}
+.nav-link:hover,.nav-link.active{color:var(--text);background:var(--surface2)}
+.nav-cta{
+  background:var(--yellow);color:var(--black);padding:9px 20px;border-radius:var(--radius);
+  font-size:14px;font-weight:600;transition:background var(--transition),transform var(--transition);
+}
+.nav-cta:hover{background:#ffd000;transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;padding:8px;cursor:pointer}
+.hamburger span{width:22px;height:2px;background:var(--text);border-radius:2px;transition:var(--transition)}
+.page{display:none;padding-top:64px}
+.page.active{display:block}
+.hero{
+  min-height:calc(100vh - 64px);display:flex;align-items:center;
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,rgba(245,196,0,0.04) 0%,transparent 60%),var(--black);
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);
+  background-size:60px 60px;opacity:0.4;
+}
+.hero-accent{
+  position:absolute;right:-100px;top:50%;transform:translateY(-50%);
+  width:600px;height:600px;
+  background:radial-gradient(circle,rgba(245,196,0,0.07) 0%,transparent 65%);
+  pointer-events:none;
+}
+.hero-inner{max-width:1200px;margin:0 auto;padding:80px 24px;position:relative;z-index:1;width:100%}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid var(--yellow);border-radius:100px;
+  padding:5px 14px;font-size:12px;font-weight:600;color:var(--yellow);
+  letter-spacing:0.08em;text-transform:uppercase;margin-bottom:32px;
+}
+.hero-badge::before{content:'';width:7px;height:7px;background:var(--yellow);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+.hero h1{font-size:clamp(52px,9vw,110px);color:var(--text);margin-bottom:8px}
+.hero h1 span{color:var(--yellow)}
+.hero-sub{font-size:18px;color:var(--text-dim);max-width:540px;margin:24px 0 48px;line-height:1.7}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--yellow);color:var(--black);
+  padding:16px 32px;border-radius:var(--radius);
+  font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:18px;
+  letter-spacing:0.04em;text-transform:uppercase;
+  transition:background var(--transition),transform var(--transition),box-shadow var(--transition);
+  box-shadow:0 0 0 0 rgba(245,196,0,0.4);
+}
+.btn-primary:hover{background:#ffd000;transform:translateY(-2px);box-shadow:0 8px 30px rgba(245,196,0,0.25)}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:10px;
+  border:1px solid var(--border-bright);color:var(--text-dim);
+  padding:15px 28px;border-radius:var(--radius);font-size:15px;font-weight:500;
+  transition:border-color var(--transition),color var(--transition);
+}
+.btn-ghost:hover{border-color:var(--yellow);color:var(--yellow)}
+.hero-stats{
+  margin-top:80px;display:grid;grid-template-columns:repeat(3,auto);gap:0;
+  border:1px solid var(--border);border-radius:var(--radius-lg);
+  background:var(--surface);overflow:hidden;max-width:520px;
+}
+.stat{padding:24px 32px;border-right:1px solid var(--border)}
+.stat:last-child{border-right:none}
+.stat-num{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:42px;color:var(--yellow);line-height:1}
+.stat-label{font-size:12px;color:var(--text-dim);margin-top:4px;letter-spacing:0.05em;text-transform:uppercase}
+.services-strip{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:80px 24px}
+.strip-inner{max-width:1200px;margin:0 auto}
+.section-label{font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--yellow);margin-bottom:12px}
+.section-title{margin-bottom:48px}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
+.service-card{background:var(--surface);padding:28px;transition:background var(--transition);position:relative;overflow:hidden}
+.service-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--yellow);transform:scaleX(0);transform-origin:left;transition:transform var(--transition)}
+.service-card:hover{background:var(--surface2)}
+.service-card:hover::before{transform:scaleX(1)}
+.service-icon{font-size:28px;margin-bottom:12px}
+.service-name{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:18px;text-transform:uppercase;letter-spacing:0.02em;margin-bottom:6px}
+.service-desc{font-size:13px;color:var(--text-dim);line-height:1.6}
+.why-section{padding:80px 24px;max-width:1200px;margin:0 auto}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.why-points{display:flex;flex-direction:column;gap:24px;margin-top:32px}
+.why-point{display:flex;gap:16px;align-items:flex-start}
+.why-num{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:36px;color:var(--yellow);opacity:0.3;line-height:1;flex-shrink:0;width:40px}
+.why-point h3{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:18px;text-transform:uppercase;margin-bottom:4px}
+.why-point p{font-size:14px;color:var(--text-dim);line-height:1.7}
+.cta-panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:40px;position:relative;overflow:hidden}
+.cta-panel::before{content:'';position:absolute;top:-40px;right:-40px;width:180px;height:180px;background:radial-gradient(circle,rgba(245,196,0,0.1) 0%,transparent 70%)}
+.cta-panel h2{font-size:clamp(32px,4vw,52px);margin-bottom:16px}
+.cta-panel p{color:var(--text-dim);margin-bottom:28px;line-height:1.7}
+.wa-btn{display:inline-flex;align-items:center;gap:12px;background:#25D366;color:#fff;padding:14px 28px;border-radius:var(--radius);font-weight:600;font-size:15px;transition:background var(--transition),transform var(--transition);margin-bottom:12px;width:100%;justify-content:center}
+.wa-btn:hover{background:#20b856;transform:translateY(-1px)}
+.wa-icon{font-size:22px}
+.page-hero{background:var(--surface);border-bottom:1px solid var(--border);padding:64px 24px 48px}
+.page-hero-inner{max-width:1200px;margin:0 auto}
+.page-hero h1{font-size:clamp(40px,6vw,80px);margin-bottom:12px}
+.page-hero p{color:var(--text-dim);font-size:17px;max-width:600px}
+.services-full{max-width:1200px;margin:0 auto;padding:64px 24px}
+.service-category{margin-bottom:56px}
+.cat-header{display:flex;align-items:center;gap:16px;margin-bottom:28px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.cat-number{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:14px;color:var(--yellow);background:rgba(245,196,0,0.1);border:1px solid rgba(245,196,0,0.2);padding:4px 10px;border-radius:4px;letter-spacing:0.06em}
+.cat-title{font-size:clamp(22px,3vw,32px)}
+.service-detail-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.service-detail-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;transition:border-color var(--transition),transform var(--transition)}
+.service-detail-card:hover{border-color:var(--yellow);transform:translateY(-2px)}
+.sd-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;text-transform:uppercase;margin-bottom:8px}
+.sd-desc{font-size:13px;color:var(--text-dim);line-height:1.7;margin-bottom:16px}
+.sd-tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:11px;padding:3px 10px;border-radius:100px;background:var(--surface2);color:var(--text-dim);border:1px solid var(--border)}
+.booking-wrapper{max-width:860px;margin:0 auto;padding:48px 24px 80px}
+.booking-header{text-align:center;margin-bottom:48px}
+.booking-header h1{font-size:clamp(32px,5vw,58px);margin-bottom:8px}
+.booking-header p{color:var(--text-dim)}
+.progress-bar{display:flex;align-items:center;margin-bottom:48px;background:var(--surface);border:1px solid var(--border);border-radius:100px;padding:8px 16px;gap:0;overflow-x:auto}
+.prog-step{display:flex;align-items:center;gap:0;flex:1;min-width:0;position:relative}
+.prog-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0;border:2px solid var(--border-bright);color:var(--text-muted);transition:all var(--transition);position:relative;z-index:1;background:var(--surface)}
+.prog-step.done .prog-dot{background:var(--yellow);border-color:var(--yellow);color:var(--black)}
+.prog-step.active .prog-dot{border-color:var(--yellow);color:var(--yellow);box-shadow:0 0 0 4px rgba(245,196,0,0.15)}
+.prog-line{flex:1;height:2px;background:var(--border);margin:0 4px;transition:background var(--transition)}
+.prog-step.done .prog-line{background:var(--yellow)}
+.prog-label{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--text-muted);white-space:nowrap;transition:color var(--transition)}
+.prog-step.active .prog-label{color:var(--yellow)}
+.prog-step.done .prog-label{color:var(--text-dim)}
+.step-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;animation:stepIn 0.3s cubic-bezier(0.4,0,0.2,1)}
+@keyframes stepIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.step-head{padding:24px 32px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:16px}
+.step-num{width:44px;height:44px;border-radius:var(--radius);background:rgba(245,196,0,0.1);border:1px solid rgba(245,196,0,0.25);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:20px;color:var(--yellow);flex-shrink:0}
+.step-head-text h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:24px;text-transform:uppercase}
+.step-head-text p{font-size:13px;color:var(--text-dim);margin-top:2px}
+.step-body{padding:32px}
+.service-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.chip{padding:14px 16px;border:1px solid var(--border);border-radius:var(--radius);cursor:pointer;transition:all var(--transition);display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;color:var(--text-dim);background:var(--surface2)}
+.chip:hover{border-color:var(--yellow);color:var(--text)}
+.chip.selected{border-color:var(--yellow);background:rgba(245,196,0,0.08);color:var(--yellow)}
+.chip-icon{font-size:20px}
+.chip-check{width:18px;height:18px;border-radius:50%;border:2px solid var(--border-bright);margin-left:auto;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;transition:all var(--transition)}
+.chip.selected .chip-check{background:var(--yellow);border-color:var(--yellow);color:var(--black)}
+.field-group{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-dim)}
+.field input,.field textarea,.field select{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);color:var(--text);padding:12px 16px;font-size:15px;transition:border-color var(--transition),box-shadow var(--transition);outline:none}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(245,196,0,0.1)}
+.field input::placeholder,.field textarea::placeholder{color:var(--text-muted)}
+.field textarea{resize:vertical;min-height:100px}
+.calendar-wrap{user-select:none}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.cal-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;text-transform:uppercase}
+.cal-arrow{width:36px;height:36px;border-radius:var(--radius);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text-dim);transition:all var(--transition);font-size:18px}
+.cal-arrow:hover{border-color:var(--yellow);color:var(--yellow)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-dow{text-align:center;font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);padding:8px 0}
+.cal-day{aspect-ratio:1;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;cursor:pointer;transition:all var(--transition);border:1px solid transparent}
+.cal-day:hover:not(.disabled):not(.empty){border-color:var(--yellow);color:var(--yellow)}
+.cal-day.today{color:var(--yellow);font-weight:700}
+.cal-day.selected{background:var(--yellow);color:var(--black);font-weight:700;border-color:var(--yellow)}
+.cal-day.disabled{color:var(--text-muted);cursor:not-allowed;opacity:0.35}
+.cal-day.empty{pointer-events:none}
+.cal-day.past{color:var(--text-muted);cursor:not-allowed;opacity:0.3}
+.time-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px}
+.time-slot{padding:10px;border:1px solid var(--border);border-radius:var(--radius);text-align:center;cursor:pointer;font-size:13px;font-weight:500;color:var(--text-dim);background:var(--surface2);transition:all var(--transition)}
+.time-slot:hover:not(.disabled){border-color:var(--yellow);color:var(--text)}
+.time-slot.selected{background:var(--yellow);color:var(--black);border-color:var(--yellow);font-weight:700}
+.time-slot.disabled{opacity:0.3;cursor:not-allowed}
+.review-grid{display:grid;gap:12px}
+.review-row{display:flex;gap:16px;padding:16px;background:var(--surface2);border-radius:var(--radius);border:1px solid var(--border)}
+.review-icon{font-size:20px;flex-shrink:0;width:28px;text-align:center;margin-top:1px}
+.review-label{font-size:11px;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px}
+.review-value{font-size:15px;font-weight:500;color:var(--text)}
+.step-nav{display:flex;gap:12px;padding:24px 32px;border-top:1px solid var(--border);justify-content:space-between}
+.btn-next{background:var(--yellow);color:var(--black);padding:13px 28px;border-radius:var(--radius);font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:16px;letter-spacing:0.04em;text-transform:uppercase;transition:all var(--transition);display:flex;align-items:center;gap:8px;margin-left:auto}
+.btn-next:hover{background:#ffd000;transform:translateY(-1px)}
+.btn-back{border:1px solid var(--border);color:var(--text-dim);padding:12px 20px;border-radius:var(--radius);font-size:14px;font-weight:500;transition:all var(--transition);display:flex;align-items:center;gap:6px}
+.btn-back:hover{border-color:var(--yellow);color:var(--yellow)}
+.btn-confirm{background:var(--yellow);color:var(--black);padding:15px 32px;border-radius:var(--radius);font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:18px;letter-spacing:0.04em;text-transform:uppercase;transition:all var(--transition);display:flex;align-items:center;gap:10px;flex:1;justify-content:center;box-shadow:0 4px 24px rgba(245,196,0,0.2)}
+.btn-confirm:hover{background:#ffd000;transform:translateY(-2px);box-shadow:0 8px 32px rgba(245,196,0,0.3)}
+.btn-email{border:1px solid var(--border-bright);color:var(--text-dim);padding:14px 20px;border-radius:var(--radius);font-size:14px;font-weight:500;transition:all var(--transition);display:flex;align-items:center;gap:8px}
+.btn-email:hover{border-color:var(--yellow);color:var(--yellow)}
+.error-msg{font-size:12px;color:#ff4d4d;margin-top:4px;display:none}
+.field.has-error input,.field.has-error textarea{border-color:#ff4d4d}
+.field.has-error .error-msg{display:block}
+.contact-wrapper{max-width:1100px;margin:0 auto;padding:64px 24px 80px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:48px}
+.contact-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px}
+.contact-card h3{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:22px;text-transform:uppercase;margin-bottom:24px}
+.contact-item{display:flex;gap:14px;align-items:flex-start;margin-bottom:24px;padding-bottom:24px;border-bottom:1px solid var(--border)}
+.contact-item:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.contact-item-icon{width:42px;height:42px;background:rgba(245,196,0,0.08);border:1px solid rgba(245,196,0,0.2);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.contact-item-label{font-size:11px;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px}
+.contact-item-value{font-size:15px;font-weight:500}
+.contact-item-value a{color:var(--yellow);transition:opacity var(--transition)}
+.contact-item-value a:hover{opacity:0.75}
+.hours-grid{display:grid;gap:8px;margin-top:8px}
+.hour-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:14px}
+.hour-row:last-child{border-bottom:none}
+.hour-day{color:var(--text-dim)}
+.hour-time{font-weight:600;color:var(--yellow)}
+.map-embed{width:100%;height:280px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);margin-top:16px;background:var(--surface2);display:flex;align-items:center;justify-content:center;position:relative}
+.map-embed iframe{width:100%;height:100%;border:none;filter:invert(0.85) hue-rotate(180deg)}
+.map-link{display:inline-flex;align-items:center;gap:8px;color:var(--yellow);font-size:14px;font-weight:500;margin-top:12px}
+.map-link:hover{opacity:0.75}
+footer{background:var(--surface);border-top:1px solid var(--border);padding:40px 24px}
+.footer-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px}
+.footer-copy{font-size:13px;color:var(--text-muted)}
+.footer-copy span{color:var(--yellow)}
+.footer-links{display:flex;gap:20px}
+.footer-link{font-size:13px;color:var(--text-muted);transition:color var(--transition)}
+.footer-link:hover{color:var(--yellow)}
+.float-wa{position:fixed;bottom:28px;right:28px;z-index:800;background:#25D366;color:#fff;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 4px 20px rgba(37,211,102,0.4);transition:transform var(--transition),box-shadow var(--transition)}
+.float-wa:hover{transform:scale(1.1);box-shadow:0 6px 28px rgba(37,211,102,0.55)}
+.success-panel{text-align:center;padding:56px 32px;animation:stepIn 0.4s cubic-bezier(0.4,0,0.2,1)}
+.success-icon{font-size:64px;margin-bottom:20px;animation:bounce 0.5s ease 0.2s both}
+@keyframes bounce{from{transform:scale(0.5);opacity:0}to{transform:scale(1);opacity:1}}
+.success-panel h2{font-size:clamp(28px,4vw,44px);margin-bottom:8px}
+.success-panel p{color:var(--text-dim);max-width:440px;margin:0 auto 32px;line-height:1.7}
+.success-actions{display:flex;flex-direction:column;gap:10px;align-items:center}
+@media(max-width:768px){
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+  .mobile-menu{position:fixed;inset:64px 0 0 0;background:rgba(10,10,10,0.98);z-index:800;display:none;flex-direction:column;padding:24px;gap:8px;backdrop-filter:blur(12px)}
+  .mobile-menu.open{display:flex}
+  .mobile-menu .nav-link{padding:14px 16px;font-size:16px;border-bottom:1px solid var(--border)}
+  .mobile-menu .nav-cta{display:block;text-align:center;padding:14px;margin-top:12px;background:var(--yellow);color:var(--black);border-radius:var(--radius);font-weight:600}
+  .hero-stats{grid-template-columns:1fr;max-width:260px}
+  .stat{border-right:none;border-bottom:1px solid var(--border)}
+  .stat:last-child{border-bottom:none}
+  .field-group{grid-template-columns:1fr}
+  .field.full{grid-column:1}
+  .why-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .service-chips{grid-template-columns:1fr 1fr}
+  .progress-bar{padding:6px 10px}
+  .prog-label{display:none}
+  .step-head{padding:16px 20px}
+  .step-body{padding:20px}
+  .step-nav{padding:16px 20px}
+  .booking-wrapper{padding:32px 16px 80px}
+  .hero-stats{margin-top:48px}
+  .footer-inner{flex-direction:column;text-align:center}
+}
+@media(max-width:480px){
+  .service-chips{grid-template-columns:1fr}
+  .time-grid{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#" onclick="goPage('home');return false">
+      <div class="logo-mark">EF</div>
+      <span class="logo-text">Easifix <span>Fitment</span></span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-link active" href="#" onclick="goPage('home');return false">Home</a>
+      <a class="nav-link" href="#" onclick="goPage('services');return false">Services</a>
+      <a class="nav-link" href="#" onclick="goPage('booking');return false">Book</a>
+      <a class="nav-link" href="#" onclick="goPage('contact');return false">Contact</a>
+    </div>
+    <a class="nav-cta" href="#" onclick="goPage('booking');return false">Book Now →</a>
+    <div class="hamburger" onclick="toggleMenu()" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a class="nav-link" href="#" onclick="goPage('home');closeMenu();return false">Home</a>
+  <a class="nav-link" href="#" onclick="goPage('services');closeMenu();return false">Services</a>
+  <a class="nav-link" href="#" onclick="goPage('booking');closeMenu();return false">Book Appointment</a>
+  <a class="nav-link" href="#" onclick="goPage('contact');closeMenu();return false">Contact Us</a>
+  <a class="nav-cta" href="#" onclick="goPage('booking');closeMenu();return false">Book Now →</a>
+</div>
+
+<!-- HOME -->
+<div id="page-home" class="page active">
+  <section class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-accent"></div>
+    <div class="hero-inner">
+      <div class="hero-badge"><span>Soshanguve's Trusted Auto Centre</span></div>
+      <h1 class="display">Professional<br>Auto Repairs<br><span>&amp; Fitment</span></h1>
+      <p class="hero-sub">Expert diagnostics, repairs, and maintenance — done right the first time. Serving Soshanguve and Gauteng with speed you can count on.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#" onclick="goPage('booking');return false">
+          Book Appointment
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn-ghost" href="tel:0815683085">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13.4 10.3c-.7-.6-1.5-.6-2.2 0l-.9.9c-.1.1-.3.1-.4.1-2.3-.8-4.3-2.8-5.1-5.1 0-.1 0-.3.1-.4l.9-.9c.6-.7.6-1.5 0-2.2L4.6 1.5c-.6-.7-1.5-.7-2.2 0L1.6 2.4C.5 3.5.8 5.2 2 6.9c1.5 2 3.5 3.8 5.7 4.9 1.9 1 3.7 1.5 4.9.3l.9-.9c.6-.7.6-1.5-.1-2.2z" stroke="currentColor" stroke-width="1.5"/></svg>
+          081 568 3085
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">8+</div><div class="stat-label">Services Offered</div></div>
+        <div class="stat"><div class="stat-num">60s</div><div class="stat-label">Quick Booking</div></div>
+        <div class="stat"><div class="stat-num">Mon–Sat</div><div class="stat-label">Open Hours</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services-strip">
+    <div class="strip-inner">
+      <p class="section-label">What We Fix</p>
+      <h2 class="heading section-title" style="font-size:clamp(28px,4vw,48px)">Our Services</h2>
+      <div class="services-grid">
+        <div class="service-card"><div class="service-icon">🛞</div><div class="service-name">Tyres</div><div class="service-desc">Supply, fitment, balancing, and pressure checks for all vehicle types.</div></div>
+        <div class="service-card"><div class="service-icon">🔧</div><div class="service-name">Brakes</div><div class="service-desc">Pads, discs, drums, callipers, and full brake fluid service.</div></div>
+        <div class="service-card"><div class="service-icon">⚙️</div><div class="service-name">Suspension</div><div class="service-desc">Shock absorbers, springs, ball joints, and steering components.</div></div>
+        <div class="service-card"><div class="service-icon">🔬</div><div class="service-name">Diagnostics</div><div class="service-desc">OBD scan, fault code analysis, and pre-purchase inspections.</div></div>
+        <div class="service-card"><div class="service-icon">🔩</div><div class="service-name">Clutch</div><div class="service-desc">Clutch kit replacement, flywheel machining, and hydraulic checks.</div></div>
+        <div class="service-card"><div class="service-icon">🔄</div><div class="service-name">CV Joints</div><div class="service-desc">CV boot, axle shaft, and drive shaft repair and replacement.</div></div>
+        <div class="service-card"><div class="service-icon">📐</div><div class="service-name">Wheel Alignment</div><div class="service-desc">4-wheel computerised alignment for optimal tyre wear and handling.</div></div>
+        <div class="service-card"><div class="service-icon">🛠️</div><div class="service-name">Service</div><div class="service-desc">Minor and major services — oil, filters, plugs, and full inspections.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--black);padding:80px 24px">
+    <div class="why-section" style="padding:0;margin:0 auto">
+      <div class="why-grid">
+        <div>
+          <p class="section-label">Why Easifix</p>
+          <h2 class="heading" style="font-size:clamp(28px,4vw,52px);margin-bottom:8px">Built For<br>Your Vehicle</h2>
+          <div class="why-points">
+            <div class="why-point"><div class="why-num">01</div><div><h3>Qualified Technicians</h3><p>Experienced mechanics who diagnose right the first time — no guesswork, no wasted money.</p></div></div>
+            <div class="why-point"><div class="why-num">02</div><div><h3>Fast Turnaround</h3><p>Most repairs completed same day. You'll know exactly how long before we start.</p></div></div>
+            <div class="why-point"><div class="why-num">03</div><div><h3>Honest Pricing</h3><p>We quote before we start. No hidden surprises, no inflated add-ons.</p></div></div>
+            <div class="why-point"><div class="why-num">04</div><div><h3>Pre-Booked Workflow</h3><p>Your online booking lets us prepare parts and tools before you arrive — zero wasted time.</p></div></div>
+          </div>
+        </div>
+        <div class="cta-panel">
+          <h2 class="heading">Ready To Book?</h2>
+          <p>Our quick booking system takes under 60 seconds. Select your service, describe the problem, pick a time — and we'll be ready when you arrive.</p>
+          <a class="btn-primary" style="width:100%;justify-content:center;margin-bottom:12px" href="#" onclick="goPage('booking');return false">Book Appointment →</a>
+          <a class="wa-btn" href="https://wa.me/27815683085" target="_blank"><span class="wa-icon">💬</span> WhatsApp Us Now</a>
+          <p style="text-align:center;font-size:12px;color:var(--text-muted);margin-top:8px">Typical response within 15 minutes during business hours</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- SERVICES -->
+<div id="page-services" class="page">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <p class="section-label">What We Offer</p>
+      <h1 class="display">Our Services</h1>
+      <p>Comprehensive automotive repairs and maintenance at Soshanguve's most trusted fitment centre.</p>
+    </div>
+  </div>
+  <div class="services-full">
+    <div class="service-category">
+      <div class="cat-header"><span class="cat-number">01</span><h2 class="heading cat-title">Brakes &amp; Safety</h2></div>
+      <div class="service-detail-grid">
+        <div class="service-detail-card"><div class="sd-title">Brake Pads &amp; Discs</div><div class="sd-desc">Full inspection and replacement of front and rear brake pads, rotors, and discs. We use quality parts suited to your vehicle.</div><div class="sd-tags"><span class="tag">Same Day</span><span class="tag">All Vehicles</span></div></div>
+        <div class="service-detail-card"><div class="sd-title">Drum Brakes</div><div class="sd-desc">Brake drum inspection, shoe replacement, and drum machining for older vehicles and light commercial trucks.</div><div class="sd-tags"><span class="tag">Rear Brakes</span><span class="tag">LCV</span></div></div>
+        <div class="service-detail-card"><div class="sd-title">Brake Fluid Service</div><div class="sd-desc">Brake fluid flush and replacement to maintain optimal hydraulic pressure and prevent brake fade.</div><div class="sd-tags"><span class="tag">Safety Critical</span></div></div>
+        <div class="service-detail-card"><div class="sd-title">Calliper Service</div><div class="sd-desc">Calliper inspection, cleaning, piston seal replacement, and rebuilds where applicable.</div><div class="sd-tags"><span class="tag">Hydraulic</span></div></div>
+      </div>
+    </div>
+    <div class="service-category">
+      <div class="cat-header"><span class="cat-number">02</span><h2 class="heading cat-title">Suspension &amp; Steering</h2></div>
+      <div class="service-detail-grid">
+        <div class="service-detail-card"><div class="sd-title">Shock Absorbers</div><div class="sd-desc">Front and rear shock absorber replacement using quality aftermarket or OEM units matched to your vehicle.</div><div class="sd-tags"><span class="tag">Ride Quality</span><span class="tag">Safety</span></div></div>
+        <div class="service-detail-card"><div class="sd-title">Ball Joints &amp; Tie Rods</div><div class="sd-desc">Inspection and replacement of worn steering linkage components that affect handling and tyre wear.</div><div class="sd-tags"><span class="tag">Steering</span></div></div>
+        <div class="service-detail-card"><div class="sd-title">Struts &amp; Springs</div><div class="sd-desc">MacPherson strut replacement, coilover service, and lowering spring fitment.</div><div class="sd-tags"><span class="tag">Handling</span></div></div>
+        <div class="service-detail-card"><div class="sd-title">Wheel Alignment</div><div class="sd-desc">Computerised 4-wheel alignment to spec. Reduces tyre wear and improves fuel economy and handling.</div><div class="sd-tags"><span class="tag">Computer Aligned</span><span class="tag">4-Wheel</span></div></div>
+      </div>
+    </div>
+    <div class="service-category">
+      <div class="cat-header"><span class="cat-number">03</span><h2 class="heading cat-title">Tyres</h2></div>
+      <div class="service-detail-grid">
+        <div class="service-detail-card"><div class="sd-title">Tyre Fitment &amp; Balancing</div><div class="sd-desc">Supply and fitment of passenger, SUV, and light truck tyres with computerised dynamic balancing.</div><div class="sd-tags"><span class="tag">All Sizes</span><span class="tag">Balancing Included</span></div></div>
+        <div class="service-detail-card"><div class="sd-title">Tyre Rotation</div><div class="sd-desc">Rotate tyres to equalise wear patterns and extend overall tyre life across all four positions.</div><div class="sd-tags"><span class="tag">Every 10,000km</span></div></div>
+      </div>
+    </div>
+    <div class="service-category">
+      <div class="cat-header"><span class="cat-number">04</span><h2 class="heading cat-title">Drivetrain &amp; Engine</h2></div>
+      <div class="service-detail-grid">
+        <div class="service-detail-card"><div class="sd-title">Clutch Replacement</div><div class="sd-desc">Full clutch kit (pressure plate, disc, bearing) replacement with flywheel inspection and resurfacing where needed.</div><div class="sd-tags"><span class="tag">Manual Vehicles</span></div></div>
+        <div class="service-detail-card"><div class="sd-title">CV Joints &amp; Axles</div><div class="sd-desc">CV joint, boot, and driveshaft replacement for front-wheel and all-wheel drive vehicles.</div><div class="sd-tags"><span class="tag">FWD / AWD</span></div></div>
+        <div class="service-detail-card"><div class="sd-title">Minor Service</div><div class="sd-desc">Oil and filter change, air filter, spark plugs, coolant top-up, and full visual inspection.</div><div class="sd-tags"><span class="tag">Every 15,000km</span></div></div>
+        <div class="service-detail-card"><div class="sd-title">Major Service</div><div class="sd-desc">Full service including timing belt inspection, gearbox oil, diff oil, brake fluid, and full multi-point inspection report.</div><div class="sd-tags"><span class="tag">Every 30,000km</span><span class="tag">Full Report</span></div></div>
+        <div class="service-detail-card"><div class="sd-title">Diagnostics</div><div class="sd-desc">OBD-II scan, live data analysis, fault code diagnosis, and pre-purchase vehicle inspections.</div><div class="sd-tags"><span class="tag">All Makes</span><span class="tag">Fault Codes</span></div></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:16px">
+      <a class="btn-primary" href="#" onclick="goPage('booking');return false" style="display:inline-flex">Book Any Service →</a>
+    </div>
+  </div>
+</div>
+
+<!-- BOOKING -->
+<div id="page-booking" class="page">
+  <div class="booking-wrapper">
+    <div class="booking-header">
+      <p class="section-label">Easifix Fitment Centre</p>
+      <h1 class="display">Book Your<br><span style="color:var(--yellow)">Appointment</span></h1>
+      <p style="margin-top:8px">Complete in under 60 seconds. We'll be ready when you arrive.</p>
+    </div>
+    <div class="progress-bar" id="progressBar" style="margin-bottom:56px"></div>
+    <div id="stepContainer"></div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div id="page-contact" class="page">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <p class="section-label">Get In Touch</p>
+      <h1 class="display">Contact Us</h1>
+      <p>Visit us in Soshanguve, call, WhatsApp, or email — we're here to help.</p>
+    </div>
+  </div>
+  <div class="contact-wrapper">
+    <div class="contact-grid">
+      <div>
+        <div class="contact-card">
+          <h3>Contact Details</h3>
+          <div class="contact-item">
+            <div class="contact-item-icon">📞</div>
+            <div><div class="contact-item-label">Phone</div><div class="contact-item-value"><a href="tel:0815683085">081 568 3085</a></div></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">💬</div>
+            <div><div class="contact-item-label">WhatsApp</div><div class="contact-item-value"><a href="https://wa.me/27815683085" target="_blank">Chat on WhatsApp</a></div></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📧</div>
+            <div><div class="contact-item-label">Email</div><div class="contact-item-value"><a href="mailto:evans@easifixfitment.co.za">evans@easifixfitment.co.za</a></div></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📍</div>
+            <div><div class="contact-item-label">Address</div><div class="contact-item-value">1022 Mokhetle Street, Block H<br>Soshanguve, 0152, Gauteng</div></div>
+          </div>
+        </div>
+        <div class="contact-card" style="margin-top:20px">
+          <h3>Business Hours</h3>
+          <div class="hours-grid">
+            <div class="hour-row"><span class="hour-day">Monday – Friday</span><span class="hour-time">07:00 – 17:30</span></div>
+            <div class="hour-row"><span class="hour-day">Saturday</span><span class="hour-time">08:00 – 17:00</span></div>
+            <div class="hour-row"><span class="hour-day">Sunday</span><span class="hour-time" style="color:var(--text-muted)">Closed</span></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="contact-card">
+          <h3>Find Us</h3>
+          <div class="map-embed">
+            <iframe src="https://maps.google.com/maps?q=1022+Mokhetle+Street+Soshanguve+0152&output=embed&z=15" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+          <a class="map-link" href="https://maps.google.com/?q=1022+Mokhetle+Street+Soshanguve+0152" target="_blank">↗ Open in Google Maps</a>
+        </div>
+        <div class="contact-card" style="margin-top:20px;text-align:center">
+          <h3 style="margin-bottom:8px">Ready to Book?</h3>
+          <p style="font-size:14px;color:var(--text-dim);margin-bottom:20px">Skip the queue. Use our smart booking system and we'll prepare for your visit.</p>
+          <a class="btn-primary" style="display:inline-flex;width:100%;justify-content:center;margin-bottom:10px" href="#" onclick="goPage('booking');return false">Book Appointment →</a>
+          <a class="wa-btn" href="https://wa.me/27815683085" target="_blank"><span class="wa-icon">💬</span> WhatsApp Us</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="nav-logo" style="margin-bottom:8px;display:flex;align-items:center;gap:10px">
+        <div class="logo-mark">EF</div>
+        <span class="logo-text">Easifix <span>Fitment</span></span>
+      </div>
+      <div class="footer-copy">1022 Mokhetle Street, Block H, Soshanguve, 0152</div>
+    </div>
+    <div style="text-align:right">
+      <div class="footer-links" style="margin-bottom:8px">
+        <a class="footer-link" href="#" onclick="goPage('home');return false">Home</a>
+        <a class="footer-link" href="#" onclick="goPage('services');return false">Services</a>
+        <a class="footer-link" href="#" onclick="goPage('booking');return false">Book</a>
+        <a class="footer-link" href="#" onclick="goPage('contact');return false">Contact</a>
+      </div>
+      <div class="footer-copy">© 2025 <span>Easifix Fitment Centre</span>. All rights reserved.</div>
+    </div>
+  </div>
+</footer>
+
+<a class="float-wa" href="https://wa.me/27815683085" target="_blank" title="Chat on WhatsApp">💬</a>
+
+<script>
+const state = {
+  services:[],make:'',model:'',issue:'',date:null,time:'',name:'',phone:'',email:''
+};
+const STEPS = [
+  {id:1,label:'Service'},{id:2,label:'Vehicle'},{id:3,label:'Issue'},
+  {id:4,label:'Date'},{id:5,label:'Time'},{id:6,label:'Contact'},{id:7,label:'Confirm'}
+];
+const SERVICE_LIST = [
+  {id:'brakes',label:'Brakes',icon:'🔧'},
+  {id:'suspension',label:'Suspension',icon:'⚙️'},
+  {id:'tyres',label:'Tyres',icon:'🛞'},
+  {id:'diagnostics',label:'Diagnostics',icon:'🔬'},
+  {id:'clutch',label:'Clutch',icon:'🔩'},
+  {id:'cv',label:'CV Joints',icon:'🔄'},
+  {id:'alignment',label:'Wheel Alignment',icon:'📐'},
+  {id:'service',label:'Service (Minor/Major)',icon:'🛠️'},
+];
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+let currentStep=1,calYear,calMonth;
+
+function goPage(p){
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(el=>el.classList.remove('active'));
+  const links=document.querySelectorAll('.nav-link');
+  const map={home:0,services:1,booking:2,contact:3};
+  if(links[map[p]])links[map[p]].classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(p==='booking')renderStep(currentStep);
+}
+function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open')}
+function closeMenu(){document.getElementById('mobileMenu').classList.remove('open')}
+
+function renderProgress(){
+  const bar=document.getElementById('progressBar');
+  let html='';
+  STEPS.forEach((s,i)=>{
+    const done=s.id<currentStep,active=s.id===currentStep;
+    const cls=done?'done':active?'active':'';
+    html+=`<div class="prog-step ${cls}">
+      <div class="prog-dot">${done?'✓':s.id}</div>
+      <span class="prog-label">${s.label}</span>
+      ${i<STEPS.length-1?'<div class="prog-line"></div>':''}
+    </div>`;
+  });
+  bar.innerHTML=html;
+}
+
+function renderStep(step){
+  renderProgress();
+  const c=document.getElementById('stepContainer');
+  c.innerHTML='';
+  if(step===1)c.innerHTML=renderStep1();
+  else if(step===2)c.innerHTML=renderStep2();
+  else if(step===3)c.innerHTML=renderStep3();
+  else if(step===4){c.innerHTML=renderStep4();initCalendar();}
+  else if(step===5){c.innerHTML=renderStep5();renderTimeSlots();}
+  else if(step===6)c.innerHTML=renderStep6();
+  else if(step===7)c.innerHTML=renderStep7();
+}
+
+function renderStep1(){
+  const chips=SERVICE_LIST.map(s=>{
+    const sel=state.services.includes(s.id)?'selected':'';
+    return `<div class="chip ${sel}" onclick="toggleService('${s.id}',this)">
+      <span class="chip-icon">${s.icon}</span><span>${s.label}</span>
+      <span class="chip-check">${state.services.includes(s.id)?'✓':''}</span>
+    </div>`;
+  }).join('');
+  return `<div class="step-card">
+    <div class="step-head"><div class="step-num">01</div><div class="step-head-text"><h2>Select Service</h2><p>Choose one or more services you need</p></div></div>
+    <div class="step-body"><div class="service-chips" id="serviceChips">${chips}</div>
+    <p id="svcError" style="color:#ff4d4d;font-size:12px;margin-top:12px;display:none">Please select at least one service.</p></div>
+    <div class="step-nav"><div></div><button class="btn-next" onclick="nextStep(1)">Continue →</button></div>
+  </div>`;
+}
+function toggleService(id,el){
+  const idx=state.services.indexOf(id);
+  if(idx===-1){state.services.push(id);el.classList.add('selected');el.querySelector('.chip-check').textContent='✓';}
+  else{state.services.splice(idx,1);el.classList.remove('selected');el.querySelector('.chip-check').textContent='';}
+}
+
+function renderStep2(){
+  return `<div class="step-card">
+    <div class="step-head"><div class="step-num">02</div><div class="step-head-text"><h2>Vehicle Details</h2><p>Tell us about your car</p></div></div>
+    <div class="step-body"><div class="field-group">
+      <div class="field" id="f-make"><label>Car Make</label>
+        <input type="text" id="inp-make" placeholder="e.g. Toyota, VW, BMW" value="${state.make}" oninput="state.make=this.value">
+        <span class="error-msg">Please enter the car make.</span></div>
+      <div class="field" id="f-model"><label>Car Model</label>
+        <input type="text" id="inp-model" placeholder="e.g. Corolla, Polo, 3 Series" value="${state.model}" oninput="state.model=this.value">
+        <span class="error-msg">Please enter the car model.</span></div>
+    </div></div>
+    <div class="step-nav"><button class="btn-back" onclick="prevStep()">← Back</button><button class="btn-next" onclick="nextStep(2)">Continue →</button></div>
+  </div>`;
+}
+
+function renderStep3(){
+  return `<div class="step-card">
+    <div class="step-head"><div class="step-num">03</div><div class="step-head-text"><h2>Describe the Issue</h2><p>Help our technicians prepare in advance</p></div></div>
+    <div class="step-body">
+      <div class="field" id="f-issue"><label>What seems to be the issue?</label>
+        <textarea id="inp-issue" placeholder="e.g. Brake pedal feels spongy, car pulling left when braking..." oninput="state.issue=this.value">${state.issue}</textarea>
+        <span class="error-msg">Please briefly describe the issue.</span></div>
+      <p style="font-size:12px;color:var(--text-muted);margin-top:8px">💡 The more detail you give, the better we can prepare parts and tools before you arrive.</p>
+    </div>
+    <div class="step-nav"><button class="btn-back" onclick="prevStep()">← Back</button><button class="btn-next" onclick="nextStep(3)">Continue →</button></div>
+  </div>`;
+}
+
+function renderStep4(){
+  return `<div class="step-card">
+    <div class="step-head"><div class="step-num">04</div><div class="step-head-text"><h2>Select Date</h2><p>Choose your preferred appointment date</p></div></div>
+    <div class="step-body">
+      <div class="calendar-wrap">
+        <div class="cal-nav">
+          <button class="cal-arrow" onclick="changeMonth(-1)">‹</button>
+          <div class="cal-title" id="calTitle"></div>
+          <button class="cal-arrow" onclick="changeMonth(1)">›</button>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+      <p id="dateError" style="color:#ff4d4d;font-size:12px;margin-top:12px;display:none">Please select an appointment date.</p>
+    </div>
+    <div class="step-nav"><button class="btn-back" onclick="prevStep()">← Back</button><button class="btn-next" onclick="nextStep(4)">Continue →</button></div>
+  </div>`;
+}
+function initCalendar(){const n=new Date();calYear=n.getFullYear();calMonth=n.getMonth();drawCalendar();}
+function changeMonth(dir){calMonth+=dir;if(calMonth>11){calMonth=0;calYear++;}if(calMonth<0){calMonth=11;calYear--;}drawCalendar();}
+function drawCalendar(){
+  document.getElementById('calTitle').textContent=`${MONTHS[calMonth]} ${calYear}`;
+  const grid=document.getElementById('calGrid');
+  const today=new Date();today.setHours(0,0,0,0);
+  const firstDay=new Date(calYear,calMonth,1).getDay();
+  const daysInMonth=new Date(calYear,calMonth+1,0).getDate();
+  let html=DAYS.map(d=>`<div class="cal-dow">${d}</div>`).join('');
+  for(let i=0;i<firstDay;i++)html+=`<div class="cal-day empty"></div>`;
+  for(let d=1;d<=daysInMonth;d++){
+    const date=new Date(calYear,calMonth,d);
+    const isSun=date.getDay()===0,isPast=date<today;
+    const isSel=state.date&&date.toDateString()===state.date.toDateString();
+    const isToday=date.toDateString()===today.toDateString();
+    const disabled=isSun||isPast;
+    const cls=[isSel?'selected':'',disabled?'disabled':'',!disabled&&isToday?'today':'',isPast?'past':''].filter(Boolean).join(' ');
+    const handler=disabled?'':`onclick="selectDate(${calYear},${calMonth},${d})"`;
+    html+=`<div class="cal-day ${cls}" ${handler}>${d}</div>`;
+  }
+  grid.innerHTML=html;
+}
+function selectDate(y,m,d){state.date=new Date(y,m,d);state.time='';drawCalendar();document.getElementById('dateError').style.display='none';}
+
+function renderStep5(){
+  return `<div class="step-card">
+    <div class="step-head"><div class="step-num">05</div><div class="step-head-text"><h2>Select Time</h2><p>${state.date?formatDate(state.date):'Choose a time slot'}</p></div></div>
+    <div class="step-body"><div class="time-grid" id="timeGrid"></div>
+    <p id="timeError" style="color:#ff4d4d;font-size:12px;margin-top:12px;display:none">Please select a time slot.</p></div>
+    <div class="step-nav"><button class="btn-back" onclick="prevStep()">← Back</button><button class="btn-next" onclick="nextStep(5)">Continue →</button></div>
+  </div>`;
+}
+function renderTimeSlots(){
+  const grid=document.getElementById('timeGrid');if(!grid)return;
+  const isSat=state.date&&state.date.getDay()===6;
+  const slots=[],startH=isSat?8:7,endH=17,endM=isSat?0:30;
+  for(let h=startH;h<=endH;h++)for(let m=0;m<60;m+=30){if(h===endH&&m>endM)break;slots.push(`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`);}
+  grid.innerHTML=slots.map(t=>`<div class="time-slot ${state.time===t?'selected':''}" onclick="selectTime('${t}',this)">${t}</div>`).join('');
+}
+function selectTime(t,el){state.time=t;document.querySelectorAll('.time-slot').forEach(s=>s.classList.remove('selected'));el.classList.add('selected');document.getElementById('timeError').style.display='none';}
+
+function renderStep6(){
+  return `<div class="step-card">
+    <div class="step-head"><div class="step-num">06</div><div class="step-head-text"><h2>Contact Details</h2><p>So we can confirm your booking</p></div></div>
+    <div class="step-body"><div class="field-group">
+      <div class="field full" id="f-name"><label>Full Name</label>
+        <input type="text" id="inp-name" placeholder="Your full name" value="${state.name}" oninput="state.name=this.value">
+        <span class="error-msg">Please enter your name.</span></div>
+      <div class="field" id="f-phone"><label>Phone Number</label>
+        <input type="tel" id="inp-phone" placeholder="e.g. 071 234 5678" value="${state.phone}" oninput="state.phone=this.value">
+        <span class="error-msg">Please enter a valid phone number.</span></div>
+      <div class="field" id="f-email"><label>Email (Optional)</label>
+        <input type="email" id="inp-email" placeholder="your@email.com" value="${state.email}" oninput="state.email=this.value"></div>
+    </div></div>
+    <div class="step-nav"><button class="btn-back" onclick="prevStep()">← Back</button><button class="btn-next" onclick="nextStep(6)">Continue →</button></div>
+  </div>`;
+}
+
+function renderStep7(){
+  const sn=state.services.map(id=>SERVICE_LIST.find(s=>s.id===id)?.label).join(', ')||'-';
+  return `<div class="step-card">
+    <div class="step-head"><div class="step-num">07</div><div class="step-head-text"><h2>Review &amp; Confirm</h2><p>Double-check your details before confirming</p></div></div>
+    <div class="step-body"><div class="review-grid">
+      <div class="review-row"><div class="review-icon">🔧</div><div><div class="review-label">Service(s)</div><div class="review-value">${sn}</div></div></div>
+      <div class="review-row"><div class="review-icon">🚗</div><div><div class="review-label">Vehicle</div><div class="review-value">${state.make} ${state.model}</div></div></div>
+      <div class="review-row"><div class="review-icon">📝</div><div><div class="review-label">Issue Described</div><div class="review-value">${state.issue||'Not specified'}</div></div></div>
+      <div class="review-row"><div class="review-icon">📅</div><div><div class="review-label">Appointment</div><div class="review-value">${state.date?formatDate(state.date):'-'} at ${state.time||'-'}</div></div></div>
+      <div class="review-row"><div class="review-icon">👤</div><div><div class="review-label">Customer</div><div class="review-value">${state.name}<br><span style="color:var(--text-dim);font-size:14px">${state.phone}${state.email?' · '+state.email:''}</span></div></div></div>
+    </div></div>
+    <div class="step-nav" style="flex-direction:column;gap:10px">
+      <div style="display:flex;gap:10px;width:100%">
+        <button class="btn-back" onclick="prevStep()" style="flex-shrink:0">← Back</button>
+        <button class="btn-confirm" onclick="confirmBooking()"><span>💬</span> Confirm via WhatsApp</button>
+      </div>
+      <button class="btn-email" onclick="confirmEmail()" style="width:100%;justify-content:center">📧 Also Send via Email</button>
+      <p style="text-align:center;font-size:12px;color:var(--text-muted)">Clicking "Confirm via WhatsApp" will open WhatsApp with a pre-filled booking message.</p>
+    </div>
+  </div>`;
+}
+
+function buildMessage(){
+  const sn=state.services.map(id=>SERVICE_LIST.find(s=>s.id===id)?.label).join(', ');
+  return ['🔧 *New Booking – Easifix Fitment Centre*','',`*Customer:* ${state.name}`,`*Phone:* ${state.phone}`,`*Vehicle:* ${state.make} ${state.model}`,`*Service Required:* ${sn}`,'','*Issue Description:*',state.issue||'Not specified','','*Appointment:*',`${formatDate(state.date)} at ${state.time}`,'','─────────────────────','_Sent via Easifix Online Booking System_'].join('\n');
+}
+function confirmBooking(){
+  window.open(`https://wa.me/27815683085?text=${encodeURIComponent(buildMessage())}`,'_blank');
+  showSuccess();
+}
+function confirmEmail(){
+  const sn=state.services.map(id=>SERVICE_LIST.find(s=>s.id===id)?.label).join(', ');
+  const sub=encodeURIComponent(`New Booking – ${state.name} – ${state.make} ${state.model}`);
+  const body=encodeURIComponent(`New Booking – Easifix Fitment Centre\n\nCustomer: ${state.name}\nPhone: ${state.phone}\nVehicle: ${state.make} ${state.model}\nService Required: ${sn}\n\nIssue Description:\n${state.issue||'Not specified'}\n\nAppointment:\n${formatDate(state.date)} at ${state.time}\n\nSent via Easifix Online Booking System`);
+  window.location.href=`mailto:evans@easifixfitment.co.za?subject=${sub}&body=${body}`;
+}
+function showSuccess(){
+  document.getElementById('progressBar').style.display='none';
+  document.getElementById('stepContainer').innerHTML=`<div class="step-card"><div class="success-panel">
+    <div class="success-icon">✅</div>
+    <h2 class="heading">Booking Sent!</h2>
+    <p>Your appointment request has been sent to Easifix Fitment Centre via WhatsApp. We'll confirm your booking within 15 minutes during business hours.</p>
+    <div style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;margin-bottom:28px;max-width:360px;margin-left:auto;margin-right:auto">
+      <div style="font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:12px">Appointment Summary</div>
+      <div style="font-size:15px;font-weight:600;margin-bottom:4px">${state.date?formatDate(state.date):''} at ${state.time}</div>
+      <div style="font-size:13px;color:var(--text-dim)">${state.make} ${state.model}</div>
+    </div>
+    <div class="success-actions">
+      <a class="btn-primary" href="https://wa.me/27815683085" target="_blank" style="display:inline-flex">💬 Open WhatsApp</a>
+      <button onclick="resetBooking()" style="font-size:14px;color:var(--text-muted);padding:12px 24px;border:1px solid var(--border);border-radius:var(--radius)">Make Another Booking</button>
+    </div>
+  </div></div>`;
+}
+function resetBooking(){
+  Object.assign(state,{services:[],make:'',model:'',issue:'',date:null,time:'',name:'',phone:'',email:''});
+  currentStep=1;
+  document.getElementById('progressBar').style.display='flex';
+  renderStep(1);
+}
+
+function nextStep(from){if(!validate(from))return;currentStep=from+1;window.scrollTo({top:0,behavior:'smooth'});renderStep(currentStep);}
+function prevStep(){currentStep=Math.max(1,currentStep-1);window.scrollTo({top:0,behavior:'smooth'});renderStep(currentStep);}
+
+function validate(step){
+  if(step===1){if(state.services.length===0){document.getElementById('svcError').style.display='block';return false;}return true;}
+  if(step===2){let ok=true;if(!state.make.trim()){setFieldError('f-make',true);ok=false;}else setFieldError('f-make',false);if(!state.model.trim()){setFieldError('f-model',true);ok=false;}else setFieldError('f-model',false);return ok;}
+  if(step===3){if(!state.issue.trim()){setFieldError('f-issue',true);return false;}setFieldError('f-issue',false);return true;}
+  if(step===4){if(!state.date){document.getElementById('dateError').style.display='block';return false;}return true;}
+  if(step===5){if(!state.time){document.getElementById('timeError').style.display='block';return false;}return true;}
+  if(step===6){let ok=true;if(!state.name.trim()){setFieldError('f-name',true);ok=false;}else setFieldError('f-name',false);if(!state.phone.trim()||state.phone.replace(/\D/g,'').length<9){setFieldError('f-phone',true);ok=false;}else setFieldError('f-phone',false);return ok;}
+  return true;
+}
+function setFieldError(id,has){const el=document.getElementById(id);if(!el)return;has?el.classList.add('has-error'):el.classList.remove('has-error');}
+function formatDate(d){if(!d)return'';const days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return`${days[d.getDay()]}, ${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;}
+
+document.addEventListener('DOMContentLoaded',()=>renderStep(currentStep));
+</script>
+</body>
+</html>
